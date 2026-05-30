@@ -4,11 +4,16 @@ export type Division = {
   description: string;
 };
 
+export type ProjectStatus = "DRAFT" | "IN_PRODUCTION" | "LIVE" | "ARCHIVED";
+
 export type Project = {
+  id?: string;
   title: string;
-  division: string;
-  status: "Concept" | "In Production" | "Live";
+  category: string;
+  status: ProjectStatus;
   summary: string;
+  coverImage?: string | null;
+  createdAt?: string;
 };
 
 export const divisions: Division[] = [
@@ -39,25 +44,38 @@ export const divisions: Division[] = [
   }
 ];
 
-export const projects: Project[] = [
+export const fallbackProjects: Project[] = [
   {
     title: "Platform Foundation",
-    division: "ATLASHC TECH",
-    status: "In Production",
+    category: "ATLASHC TECH",
+    status: "IN_PRODUCTION",
     summary: "Core web platform and future dashboard surface."
   },
   {
     title: "Studio Release System",
-    division: "ATLASHC MUSIC",
-    status: "Concept",
+    category: "ATLASHC MUSIC",
+    status: "DRAFT",
     summary: "Release catalog structure for artists and streaming links."
   },
   {
+    title: "Live Production Stack",
+    category: "ATLASHC LIVE",
+    status: "LIVE",
+    summary: "Streaming and production workflow surface for live operations."
+  },
+  {
     title: "Production Archive",
-    division: "ATLASHC FILMS",
-    status: "Concept",
+    category: "ATLASHC FILMS",
+    status: "ARCHIVED",
     summary: "Portfolio grid for films, videos, and production showcases."
   }
 ];
 
 export const values = ["Clarity", "Craft", "Reliability", "Scalability"];
+
+export const contactEmails = [
+  "business@atlashc.pl",
+  "music@atlashc.pl",
+  "films@atlashc.pl",
+  "tech@atlashc.pl"
+];

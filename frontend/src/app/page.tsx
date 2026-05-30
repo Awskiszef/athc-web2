@@ -4,9 +4,12 @@ import { Hero } from "@/components/Hero";
 import { MotionReveal } from "@/components/MotionReveal";
 import { Section } from "@/components/Section";
 import { StatusBadge } from "@/components/StatusBadge";
-import { divisions, projects, values } from "@/data/site";
+import { contactEmails, divisions, values } from "@/data/site";
+import { getProjects } from "@/lib/api";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getProjects();
+
   return (
     <>
       <Header />
@@ -68,7 +71,7 @@ export default function HomePage() {
                 <article className="rounded-lg border border-white/10 bg-surface-raised p-6">
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <p className="text-sm font-semibold text-accent-blue">
-                      {project.division}
+                      {project.category}
                     </p>
                     <StatusBadge status={project.status} />
                   </div>
@@ -125,7 +128,13 @@ export default function HomePage() {
                 This area is ready for contact information and future API-backed
                 submission behavior.
               </p>
-              <p className="mt-6 text-sm text-slate-400">contact@atlashc.example</p>
+              <div className="mt-6 grid gap-2 text-sm text-slate-400">
+                {contactEmails.map((email) => (
+                  <a key={email} href={`mailto:${email}`} className="transition hover:text-white">
+                    {email}
+                  </a>
+                ))}
+              </div>
             </div>
             <form className="grid gap-4 rounded-lg border border-white/10 bg-surface-raised p-6">
               <input

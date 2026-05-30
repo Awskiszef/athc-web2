@@ -15,7 +15,8 @@ enum Role {
 
 enum ProjectStatus {
   DRAFT
-  ACTIVE
+  IN_PRODUCTION
+  LIVE
   ARCHIVED
 }
 

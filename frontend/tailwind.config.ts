@@ -20,7 +20,7 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Arial", "sans-serif"]
+        sans: ["Arial", "Helvetica", "sans-serif"]
       }
     }
   },
