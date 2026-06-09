@@ -46,6 +46,7 @@ export async function getProjects(): Promise<Project[]> {
     });
 
     if (!response.ok) {
+      console.error(`[api] GET /api/projects failed with status ${response.status}`);
       return fallbackProjects;
     }
 
@@ -53,7 +54,8 @@ export async function getProjects(): Promise<Project[]> {
     const projects = payload.data?.map(normalizeProject) ?? [];
 
     return projects.length > 0 ? projects : fallbackProjects;
-  } catch {
+  } catch (err) {
+    console.error("[api] Failed to fetch projects:", err);
     return fallbackProjects;
   }
 }
