@@ -6,6 +6,7 @@ import { Section } from "@/components/Section";
 import { StatusBadge } from "@/components/StatusBadge";
 import { contactEmails, divisions, values } from "@/data/site";
 import { getProjects } from "@/lib/api";
+import { formInputClass } from "@/lib/styles";
 
 export default async function HomePage() {
   const projects = await getProjects();
@@ -138,17 +139,17 @@ export default async function HomePage() {
             </div>
             <form className="grid gap-4 rounded-lg border border-white/10 bg-surface-raised p-6">
               <input
-                className="rounded-md border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-accent-blue"
+                className={formInputClass}
                 placeholder="Name"
                 type="text"
               />
               <input
-                className="rounded-md border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-accent-blue"
+                className={formInputClass}
                 placeholder="Email"
                 type="email"
               />
               <textarea
-                className="min-h-32 resize-y rounded-md border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-accent-blue"
+                className={`min-h-32 resize-y ${formInputClass}`}
                 placeholder="Message"
               />
               <button

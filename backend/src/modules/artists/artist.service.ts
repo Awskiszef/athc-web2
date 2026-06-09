@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/prisma';
-import { AppError } from '../../utils/AppError';
+import { ensureFound } from '../../utils/ensureFound';
 
 export class ArtistService {
   list() {
@@ -10,10 +10,7 @@ export class ArtistService {
 
   async getById(id: string) {
     const artist = await prisma.artist.findUnique({ where: { id }, include: { releases: true } });
-    if (!artist) {
-      throw new AppError('Artist not found', 404);
-    }
-    return artist;
+    return ensureFound(artist, 'Artist');
   }
 
   create(data: Prisma.ArtistCreateInput) {

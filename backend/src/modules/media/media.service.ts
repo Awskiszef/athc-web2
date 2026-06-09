@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/prisma';
-import { AppError } from '../../utils/AppError';
+import { ensureFound } from '../../utils/ensureFound';
 
 export class MediaService {
   list() {
@@ -10,10 +10,7 @@ export class MediaService {
 
   async getById(id: string) {
     const media = await prisma.media.findUnique({ where: { id } });
-    if (!media) {
-      throw new AppError('Media not found', 404);
-    }
-    return media;
+    return ensureFound(media, 'Media');
   }
 
   create(data: Prisma.MediaCreateInput) {
