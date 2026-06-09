@@ -14,7 +14,12 @@ async function bootstrap(): Promise<void> {
     // eslint-disable-next-line no-console
     console.log(`Received ${signal}, shutting down...`);
     server.close(async () => {
-      await prisma.$disconnect();
+      try {
+        await prisma.$disconnect();
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error('Error disconnecting Prisma during shutdown', err);
+      }
       process.exit(0);
     });
   };
@@ -23,4 +28,19 @@ async function bootstrap(): Promise<void> {
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
 }
 
-void bootstrap();
+process.on('unhandledRejection', (reason) => {
+  // eslint-disable-next-line no-console
+  console.error('Unhandled Rejection:', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  // eslint-disable-next-line no-console
+  console.error('Uncaught Exception:', err);
+  process.exit(1);
+});
+
+bootstrap().catch((err) => {
+  // eslint-disable-next-line no-console
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});
