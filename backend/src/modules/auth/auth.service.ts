@@ -21,7 +21,8 @@ export interface PublicUser {
 }
 
 export class AuthService {
-  async register(email: string, password: string, role: Role = 'VIEWER'): Promise<PublicUser> {
+  async register(email: string, password: string): Promise<PublicUser> {
+    const role: Role = 'VIEWER';
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
       throw new AppError('Email already registered', 409);

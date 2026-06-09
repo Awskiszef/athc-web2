@@ -4,8 +4,8 @@ import { authService } from './auth.service';
 
 export class AuthController {
   async register(req: Request, res: Response): Promise<void> {
-    const { email, password, role } = req.body;
-    const user = await authService.register(email, password, role);
+    const { email, password } = req.body;
+    const user = await authService.register(email, password);
     res.status(201).json({ user });
   }
 
