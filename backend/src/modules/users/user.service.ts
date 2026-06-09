@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 
 import { userRepository } from './user.repository';
-import { AppError } from '../../utils/AppError';
+import { ensureFound } from '../../utils/ensureFound';
 
 export class UserService {
   list() {
@@ -10,10 +10,7 @@ export class UserService {
 
   async getById(id: string) {
     const user = await userRepository.findById(id);
-    if (!user) {
-      throw new AppError('User not found', 404);
-    }
-    return user;
+    return ensureFound(user, 'User');
   }
 
   update(id: string, data: Prisma.UserUpdateInput) {

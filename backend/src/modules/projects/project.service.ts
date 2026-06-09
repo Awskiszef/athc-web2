@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/prisma';
-import { AppError } from '../../utils/AppError';
+import { ensureFound } from '../../utils/ensureFound';
 
 export class ProjectService {
   list() {
@@ -10,10 +10,7 @@ export class ProjectService {
 
   async getById(id: string) {
     const project = await prisma.project.findUnique({ where: { id }, include: { media: true } });
-    if (!project) {
-      throw new AppError('Project not found', 404);
-    }
-    return project;
+    return ensureFound(project, 'Project');
   }
 
   create(data: Prisma.ProjectCreateInput) {

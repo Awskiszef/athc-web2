@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
 
 import { prisma } from '../../config/prisma';
-import { AppError } from '../../utils/AppError';
+import { ensureFound } from '../../utils/ensureFound';
 
 export class ReleaseService {
   list() {
@@ -10,10 +10,7 @@ export class ReleaseService {
 
   async getById(id: string) {
     const release = await prisma.release.findUnique({ where: { id }, include: { artist: true } });
-    if (!release) {
-      throw new AppError('Release not found', 404);
-    }
-    return release;
+    return ensureFound(release, 'Release');
   }
 
   create(data: Prisma.ReleaseCreateInput) {
